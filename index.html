@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#081a3a" />
+  <title>Contador Industrial</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <h1>Contador Industrial</h1>
+      </div>
+      <div id="statusBadge" class="status-badge online">Online</div>
+    </header>
+
+    <nav class="tabbar" aria-label="Menu principal">
+      <button class="tab active" data-tab="contador">Contador</button>
+      <button class="tab" data-tab="historico">Histórico</button>
+      <button class="tab" data-tab="configuracoes">Configurações</button>
+    </nav>
+
+    <div id="queueNotice" class="queue-notice hidden">Aguardando conexão para enviar mensagens pendentes...</div>
+
+    <main class="content">
+      <section id="tab-contador" class="tab-panel active">
+        <section class="card">
+          <label for="produtoInput" class="field-label">Produto</label>
+          <input id="produtoInput" class="text-input" type="text" value="Garrafão 20L" autocomplete="off" />
+        </section>
+
+        <section id="counterCard" class="card counter-card">
+          <div class="counter-title">Contagem Atual</div>
+          <div id="contadorValor" class="counter-value">0</div>
+        </section>
+
+        <section class="card action-stack">
+          <button id="btnFinalizar" class="btn btn-primary btn-wide">Finalizar Carga</button>
+          <button id="btnFecharDiaRapido" class="btn btn-accent btn-wide">Fechar Dia (Relatório Geral)</button>
+        </section>
+
+        <section class="card info-grid">
+          <div class="info-box">
+            <div class="info-title">Último clique</div>
+            <div id="ultimoClique" class="info-value">--:--:--</div>
+          </div>
+          <div class="info-box">
+            <div class="info-title">Intervalo</div>
+            <div id="debounceInfo" class="info-value">1500 ms</div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-title">Resumo do Dia</div>
+          <div class="summary-grid">
+            <div class="info-box">
+              <div class="info-title">Total de cargas</div>
+              <div id="resumoCargas" class="info-value">0</div>
+            </div>
+            <div class="info-box">
+              <div class="info-title">Total de unidades</div>
+              <div id="resumoGarrafoes" class="info-value">0</div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section id="tab-historico" class="tab-panel">
+        <section class="card">
+          <div class="section-title">Histórico do Dia</div>
+          <div id="historicoLista" class="history-list empty">Nenhuma carga finalizada ainda.</div>
+        </section>
+      </section>
+
+      <section id="tab-configuracoes" class="tab-panel">
+        <section class="card">
+          <div class="section-title">Telegram</div>
+          <label for="botToken" class="field-label">Bot Token</label>
+          <input id="botToken" class="text-input" type="text" placeholder="Cole aqui o token do bot" autocomplete="off" />
+          <label for="chatId" class="field-label">Chat ID</label>
+          <input id="chatId" class="text-input" type="text" placeholder="Cole aqui o Chat ID" autocomplete="off" />
+          <label for="companyNameInput" class="field-label">Nome da Empresa</label>
+          <input id="companyNameInput" class="text-input" type="text" placeholder="Ex: Água Lírios" autocomplete="off" />
+          <label for="productNameInput" class="field-label">Nome do Produto</label>
+          <input id="productNameInput" class="text-input" type="text" placeholder="Ex: Fardo 500ml" autocomplete="off" />
+          <label for="debounceInput" class="field-label">Intervalo entre Unidades (ms)</label>
+          <input id="debounceInput" class="text-input" type="number" min="100" step="100" value="1500" autocomplete="off" />
+          <div class="config-actions">
+            <button id="btnSalvarConfig" class="btn btn-secondary btn-wide">Salvar Configurações</button>
+            <button id="btnExportarConfig" class="btn btn-secondary btn-wide">Exportar Configurações</button>
+            <button id="btnImportarConfig" class="btn btn-secondary btn-wide">Importar Configurações</button>
+            <input id="importConfigInput" type="file" accept="application/json,.json" hidden />
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="section-title">Instalação</div>
+          <button id="btnInstalarApp" class="btn btn-secondary btn-wide hidden">Instalar Aplicativo</button>
+          <div id="installMessage" class="install-message hidden"></div>
+        </section>
+
+        <section class="card">
+          <div class="section-title">Fechamento do Dia</div>
+          <button id="btnFecharDia" class="btn btn-accent btn-wide">Fechar Dia (Relatório Geral)</button>
+          <div class="queue-meta">
+            <span>Pendentes</span>
+            <strong id="queueCount" class="queue-count">0</strong>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <p>LeorneApps</p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
